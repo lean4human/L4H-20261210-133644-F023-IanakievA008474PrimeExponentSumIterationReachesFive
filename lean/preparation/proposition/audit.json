@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "For n equal to one the prime set is empty. For a positive prime power it has one element and the summand is p plus the exponent.",
+      "clause": "prime-factorization",
+      "conclusion": "The Lean summand adds a prime to its exponent once for each prime in the factorization, which gives the OEIS value.",
+      "definitions": "The finite set n.primeFactors indexes the distinct p_j and n.factorization p supplies the positive exponent k_j at that prime.",
+      "dependencies": "The definition uses Mathlib natural-number prime factors, factorization and finite sums within the imported arithmetic-function module.",
+      "hypotheses": "The prime factorization applies for n at least one. The Lean definition is total on the natural numbers.",
+      "nonvacuity": "The input n equal to two has one prime with exponent one and hence produces three, as in the sequence data.",
+      "quantifiers": "The factorization prescription is for each positive natural n and sums one term for each distinct prime divisor.",
+      "scope_and_credit": "OEIS NAME and FORMULA supply the arithmetic map in the entry by Olivier Gérard. Ianakiev supplied the iteration conjecture in COMMENTS.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The source starts at index one and explicitly discusses zero as the empty-sum convention there.",
+      "clause": "empty-sum-at-one",
+      "conclusion": "Applying the frozen sum definition at one gives zero, the initial value of the OEIS sequence.",
+      "definitions": "One has the empty prime-factor set and the sum over an empty finite set has value zero.",
+      "dependencies": "The conclusion follows from the Mathlib prime-factor set at one and the finite sum over that set.",
+      "hypotheses": "The convention applies to the factorization of one, which has no positive prime exponents.",
+      "nonvacuity": "The input one is present at the OEIS offset and the displayed first sequence value is zero.",
+      "quantifiers": "This clause fixes the value at the single positive natural input one.",
+      "scope_and_credit": "OEIS COMMENTS records the adopted convention and Daniel Forgues explains the empty sum in his 6 April 2010 comment.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "OEIS OFFSET starts at one, and the value at zero makes function iteration well defined on all of the Lean natural numbers.",
+      "clause": "zero-extension",
+      "conclusion": "The displayed value at zero follows from the same finite sum defining the function on every natural number.",
+      "definitions": "At zero Mathlib provides an empty prime-factor set, and the frozen sum over that set gives zero.",
+      "dependencies": "The extension uses the Mathlib convention for the prime-factor set of zero and the finite empty sum.",
+      "hypotheses": "The convention addresses the extra natural input zero. The outer conjecture restricts starting values to naturals above four.",
+      "nonvacuity": "Zero is an actual input in the Lean function domain. The threshold still allows inputs such as five and six.",
+      "quantifiers": "The clause describes the value of the total Lean map at the single natural input zero.",
+      "scope_and_credit": "The frozen README explicitly attributes the extra value at zero to the Lean function. OEIS A008474 indexes the sequence from one.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The implication includes five and excludes four. The supplied archive records four as a fixed point of the map.",
+      "clause": "starting-values",
+      "conclusion": "For each permitted starting value the remaining Lean formula requires an existential finite iterate hitting five.",
+      "definitions": "The comparison m greater than four is written with its operands in the order four less than m in Lean.",
+      "dependencies": "The clause uses the natural-number order and implication in the frozen target. The original comment supplies the strict threshold.",
+      "hypotheses": "The sole restriction on the starting value is strict inequality above four. The number 320000 in COMMENTS records finite testing.",
+      "nonvacuity": "The admissible naturals include six and all larger naturals, so the quantified starting set is nonempty and unbounded.",
+      "quantifiers": "The outer binder is universal over natural m. The implication restricts the required hit to m strictly greater than four.",
+      "scope_and_credit": "Ivan N. Ianakiev stated the unrestricted-above-four conjecture on 10 November 2014 in the OEIS COMMENTS field.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At t equal to zero the function iteration is the identity, so this choice reaches five when the initial value is five.",
+      "clause": "iteration-convention",
+      "conclusion": "Applying the t-fold composition to m gives exactly the Lean term which the target equates to five.",
+      "definitions": "Lean function iteration uses t-fold composition of the same arithmetic function on the natural numbers.",
+      "dependencies": "The iterate notation uses Mathlib function iteration and the total finite-sum map from the first definition in Target.lean.",
+      "hypotheses": "A natural iteration count suffices because each application of the total map returns a natural number.",
+      "nonvacuity": "The source values give the positive cycle from five through six, seven and eight back to five, so five also admits a positive count.",
+      "quantifiers": "The surrounding existential ranges over natural t, including zero, and the iteration is evaluated at the universally bound m.",
+      "scope_and_credit": "The source describes iteration of A008474 in words. The frozen README records the composition and zero-step conventions explicitly.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Five is permitted as a starting value with a zero-step witness. The cycle supplies a positive return when needed.",
+      "clause": "finite-hit",
+      "conclusion": "The target states the affirmative finite hit of five asked for by the original conjecture, in the direction proved upstream.",
+      "definitions": "The equality tests the result of the t-fold iterate of the prime-exponent sum map against the numeral five.",
+      "dependencies": "This clause depends on the frozen arithmetic map and standard function iteration. The fixed TrureTuring proof supplies a proof of the full proposition.",
+      "hypotheses": "The witness obligation uses the starting condition m greater than four and is independent of the reported finite test bound.",
+      "nonvacuity": "For the admissible starting value eight, the prime-power formula gives F of eight equal to five in one application.",
+      "quantifiers": "For each permitted m there exists a natural t, which may depend on m and is scoped inside the universal quantifier.",
+      "scope_and_credit": "The 2014 reachability assertion is credited to Ianakiev. The separately pinned TrureTuring theorem is credited as the formal solution.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "8627895382a085eda13fb466a16efb54f4b41a78b772b55a17feef4dcd47ce91",
+  "repository": "lean4human/L4H-20261210-133644-F023-IanakievA008474PrimeExponentSumIterationReachesFive",
+  "reviewer_operation": "site-review-L7FNwspmDFoXzRzhZ7Rr80lIAJwkcqTkOV9tXkp2Sew",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The frozen README question and assumptions cover the positive-input factorization sum, the empty-sum and total-map conventions, the strict starting threshold, the natural iteration count and the exact hit of five. OEIS A008474 NAME, OFFSET, COMMENTS and FORMULA corroborate the map and the unrestricted conjecture. The finite test through 320000 is credited to the source as testing. The TrureTuring declaration has the same definition, quantifiers and affirmative conclusion.",
+  "source_digest": "d91de00a4e3ac08fae50bdcbd5b8c0adf40ca88267bba496fd1976349bdfc0e6",
+  "target_id": "proposition"
+}
