@@ -24,6 +24,30 @@
           "value": "这个问题问的是，每个大于 $4$ 的起始值是否最终都会进入四周期 $5\\to6\\to7\\to8\\to5$。"
         }
       },
+      "review": {
+        "boundary_cases": "The empty prime factor set yields zero at zero and one. The strict threshold excludes four. Starting at five admits zero steps and also a positive return along the four-cycle.",
+        "correspondence": {
+          "conclusion": "For each such start, some finite number of applications yields the exact value five, with zero applications interpreted as the identity.",
+          "correspondence": "The frozen target places the natural starting value and threshold outside the existential natural iteration count and uses the same prime factorization sum inside function iteration.",
+          "definitions": "OEIS NAME, FORMULA and the empty-sum comment specify the positive-input prime-exponent sum. The frozen natural-number map adds each distinct prime and its exponent and uses the empty sum at zero and one.",
+          "hypotheses": "The source requires a natural start strictly above four. The reported test through 320000 is historical evidence for the conjecture.",
+          "reviewer": "site-review-L7FNwspmDFoXzRzhZ7Rr80lIAJwkcqTkOV9tXkp2Sew",
+          "scope": "The frozen statement records the affirmative reachability conjecture. The source cross-reference A250030 names the corresponding count of iterations.",
+          "source_statement": "OEIS A008474 COMMENTS contains Ivan N. Ianakiev’s 10 November 2014 conjecture that repeated application of A008474 from every natural m above four reaches five."
+        },
+        "dependencies": "The frozen target uses Mathlib natural factorization, prime-factor sets, finite sums, and function iteration. The pinned TrureTuring declaration is the existing formal solution.",
+        "domains": "The OEIS sequence is indexed by positive naturals. The Lean function is total on the naturals and the target starts only at naturals above four.",
+        "evidence": {
+          "audit_sha256": "aa3439931e300000d7b002eceab98f4959ac6b8213b63edd30e4f4b6c6833082",
+          "owner_pull_request": 1,
+          "proposal_sha256": "8627895382a085eda13fb466a16efb54f4b41a78b772b55a17feef4dcd47ce91"
+        },
+        "nonvacuity": "There are arbitrarily large admissible natural starts, and eight is an admissible start whose prime-power value is five.",
+        "preparer": "site-publication-29892e07d1c80ff671b8b871212acf40906adc01",
+        "reviewer": "site-review-L7FNwspmDFoXzRzhZ7Rr80lIAJwkcqTkOV9tXkp2Sew",
+        "source_sha256": "d91de00a4e3ac08fae50bdcbd5b8c0adf40ca88267bba496fd1976349bdfc0e6",
+        "target_digest": "3c519f69733bbf6bdd785a48f7a613acd4d656bcf514cc5753594e6591f1cc9c"
+      },
       "source": {
         "authors": [
           "Ivan N. Ianakiev"
@@ -34,7 +58,7 @@
         "revision": "29892e07d1c80ff671b8b871212acf40906adc01",
         "sha256": "d91de00a4e3ac08fae50bdcbd5b8c0adf40ca88267bba496fd1976349bdfc0e6"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "3c519f69733bbf6bdd785a48f7a613acd4d656bcf514cc5753594e6591f1cc9c"
     }
   }
